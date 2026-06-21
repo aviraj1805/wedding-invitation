@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Tiro+Devanagari+Marathi:ital@0;1&amp;family=Mukta:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#0F1528;}
+  @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(1);}12%{opacity:.8;}88%{opacity:.15;}100%{opacity:0;transform:translateY(-100vh) scale(.3);}}
+  @keyframes hintPulse{0%,100%{opacity:.4;}50%{opacity:.95;}}
+  @keyframes scrollDot{0%,100%{opacity:1;transform:translateY(0);}50%{opacity:.3;transform:translateY(8px);}}
+  @keyframes spinSlow{from{transform:translateX(-50%) rotate(0deg);}to{transform:translateX(-50%) rotate(360deg);}}
+  @keyframes glowPulse{0%,100%{box-shadow:0 0 0 1px var(--gold),0 0 0 7px var(--paper),0 0 0 8px rgba(184,145,73,.4),0 12px 30px rgba(15,21,40,.25);}50%{box-shadow:0 0 0 1px var(--gold-l),0 0 0 7px var(--paper),0 0 0 8px rgba(184,145,73,.6),0 12px 40px rgba(227,199,126,.4);}}
+  @keyframes revUp{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="--ink:#2A2438;--ink-s:#5A5270;--ivory:#F6F0E6;--ivory-d:#EBE0CC;--paper:#FBF7EF;--indigo:#27345C;--indigo-d:#161E36;--indigo-deep:#0F1528;--indigo-soft:#33457A;--gold:#B89149;--gold-l:#E3C77E;--gold-d:#8C6A28;--marigold:#E08A2B;--coral:#D2616A;--wine:#6E1E2E;font-family:'Tiro Devanagari Marathi',serif;color:var(--ink);min-height:100vh;background:radial-gradient(ellipse at 50% -8%,#33457A 0%,#1c264a 42%,#0F1528 100%);position:relative;">
+
+  <!-- ════════ OPENING OVERLAY ════════ -->
+  <div style="position:fixed;inset:0;z-index:9000;display:{{ ovDisplay }};flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#2b3a68 0%,#161E36 56%,#0a0f1f 100%);opacity:{{ ovOpacity }};pointer-events:{{ ovPe }};transition:opacity .9s ease;">
+    <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+      <sc-for list="{{ sparkles }}" as="s" hint-placeholder-count="0">
+        <div style="position:absolute;bottom:-12px;left:{{ s.left }};width:{{ s.size }};height:{{ s.size }};border-radius:50%;background:var(--gold-l);opacity:0;animation:floatUp {{ s.dur }} {{ s.delay }} ease-in infinite;"></div>
+      </sc-for>
+    </div>
+
+    <p style="font-size:14px;letter-spacing:.4em;color:var(--gold-l);opacity:.8;margin-bottom:30px;text-align:center;">॥ श्री गणेशाय नमः ॥</p>
+
+    <!-- DOORS VARIANT -->
+    <sc-if value="{{ showDoors }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;width:min(322px,84vw);height:442px;perspective:1500px;">
+        <div style="position:absolute;inset:0;border-radius:10px;background:radial-gradient(ellipse at 50% 32%,var(--paper),var(--ivory-d));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:inset 0 0 60px rgba(42,36,56,.14);overflow:hidden;">
+          <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 7deg,rgba(184,145,73,.06) 7deg 8deg);"></div>
+          <div style="position:relative;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,var(--paper),var(--ivory-d));box-shadow:0 0 0 1px var(--gold),0 0 0 5px var(--paper),0 0 0 6px rgba(184,145,73,.4);"><img src="assets/img/ganesha-crop.png" alt="श्री गणेश" style="width:70px;height:70px;object-fit:contain;"></div>
+          <p style="position:relative;font-family:'Rozha One',serif;font-size:30px;color:var(--wine);line-height:1;">अभिषेक</p>
+          <p style="position:relative;font-family:'Tiro Devanagari Marathi',serif;font-style:italic;font-size:14px;color:var(--gold-d);margin-top:-8px;">आणि</p>
+          <p style="position:relative;font-family:'Rozha One',serif;font-size:30px;color:var(--indigo);line-height:1;margin-top:-8px;">नंदिनी</p>
+        </div>
+        <div style="position:absolute;top:0;left:0;width:50%;height:100%;transform-origin:left center;transform:{{ doorL }};transition:transform 1.25s cubic-bezier(.55,0,.2,1);background:linear-gradient(125deg,var(--indigo-soft) 0%,var(--indigo) 48%,var(--indigo-d) 100%);border-radius:10px 0 0 10px;border:1px solid var(--gold-d);box-shadow:inset -3px 0 16px rgba(0,0,0,.4);backface-visibility:hidden;z-index:4;">
+          <div style="position:absolute;inset:12px;border:1px solid rgba(227,199,126,.5);border-radius:6px 0 0 6px;"></div>
+          <div style="position:absolute;inset:20px;border:1px solid rgba(227,199,126,.22);border-radius:3px;"></div>
+          <div style="position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);color:var(--gold-l);font-size:13px;opacity:.6;letter-spacing:6px;writing-mode:vertical-rl;">◆ ◆ ◆</div>
+          <div style="position:absolute;right:9px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 7px var(--gold);"></div>
+        </div>
+        <div style="position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:right center;transform:{{ doorR }};transition:transform 1.25s cubic-bezier(.55,0,.2,1);background:linear-gradient(235deg,var(--indigo-soft) 0%,var(--indigo) 48%,var(--indigo-d) 100%);border-radius:0 10px 10px 0;border:1px solid var(--gold-d);box-shadow:inset 3px 0 16px rgba(0,0,0,.4);backface-visibility:hidden;z-index:4;">
+          <div style="position:absolute;inset:12px;border:1px solid rgba(227,199,126,.5);border-radius:0 6px 6px 0;"></div>
+          <div style="position:absolute;inset:20px;border:1px solid rgba(227,199,126,.22);border-radius:3px;"></div>
+          <div style="position:absolute;top:50%;left:40%;transform:translate(-50%,-50%);color:var(--gold-l);font-size:13px;opacity:.6;letter-spacing:6px;writing-mode:vertical-rl;">◆ ◆ ◆</div>
+          <div style="position:absolute;left:9px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 7px var(--gold);"></div>
+        </div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) {{ sealScale }};opacity:{{ sealOpacity }};transition:transform 1s ease,opacity .9s ease;width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,var(--paper),var(--ivory-d));z-index:7;animation:glowPulse 3s ease-in-out infinite;">
+          <div style="position:absolute;inset:11px;border:1px solid rgba(184,145,73,.5);border-radius:50%;"></div>
+          <img src="assets/img/ganesha-crop.png" alt="श्री गणेश" style="width:90px;height:90px;object-fit:contain;position:relative;z-index:2;">
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ENVELOPE VARIANT -->
+    <sc-if value="{{ showEnv }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;width:min(330px,86vw);">
+        <div style="position:relative;width:100%;padding-top:62%;background:linear-gradient(160deg,var(--indigo-soft) 0%,var(--indigo-d) 62%,#0a0f1f 100%);border-radius:0 0 10px 10px;border:1px solid var(--gold-d);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 -2px 10px rgba(0,0,0,.4);overflow:hidden;">
+          <div style="position:absolute;inset:6px;border:1px solid rgba(227,199,126,.3);border-radius:0 0 7px 7px;"></div>
+          <div style="position:absolute;bottom:0;left:0;width:100%;height:60%;clip-path:polygon(0 100%,50% 8%,100% 100%);background:linear-gradient(to top,rgba(0,0,0,.3),transparent);"></div>
+        </div>
+        <div style="position:absolute;left:50%;width:86%;bottom:{{ envCardBottom }};transform:translateX(-50%);opacity:{{ envCardOpacity }};transition:bottom 1s cubic-bezier(.16,1,.3,1),opacity .6s ease;background:linear-gradient(150deg,var(--paper),var(--ivory-d));border-radius:7px;padding:22px 16px;text-align:center;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid var(--gold-d);">
+          <p style="font-size:11px;letter-spacing:.3em;color:var(--gold-d);">शुभविवाह सोहळा</p>
+          <div style="width:38px;height:1px;background:var(--gold);margin:9px auto;opacity:.6;"></div>
+          <p style="font-family:'Rozha One',serif;font-size:25px;color:var(--wine);line-height:1.3;">अभिषेक <span style="color:var(--gold-d);font-size:15px;">आणि</span> नंदिनी</p>
+        </div>
+        <div style="position:absolute;top:0;left:0;width:100%;height:0;padding-top:31%;transform-origin:top center;transform:{{ envFlap }};transition:transform 1s cubic-bezier(.4,0,.2,1);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(175deg,var(--indigo-soft) 0%,var(--indigo-d) 62%,#0a0f1f 100%);border-top:1px solid var(--gold-d);filter:drop-shadow(0 5px 12px rgba(0,0,0,.5));z-index:5;"></div>
+        <div style="position:absolute;top:23%;left:50%;transform:translateX(-50%) {{ sealScale }};opacity:{{ sealOpacity }};transition:transform 1s ease,opacity .8s ease;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,var(--gold-l),var(--gold) 55%,var(--gold-d) 100%);box-shadow:0 5px 16px rgba(0,0,0,.5);z-index:6;">
+          <img src="assets/img/ganesha-crop.png" alt="श्री गणेश" style="width:62px;height:62px;object-fit:contain;">
+        </div>
+      </div>
+    </sc-if>
+
+    <button onClick="{{ openInvite }}" style="margin-top:64px;padding:14px 36px;border:1px solid var(--gold);border-radius:40px;background:rgba(227,199,126,.08);backdrop-filter:blur(6px);color:var(--gold-l);font-family:'Tiro Devanagari Marathi',serif;font-size:15px;letter-spacing:.16em;cursor:pointer;opacity:{{ btnOpacity }};pointer-events:{{ btnPe }};transition:opacity .5s ease,background .3s ease,transform .3s ease;white-space:nowrap;">✦&nbsp;&nbsp;निमंत्रण उघडा&nbsp;&nbsp;✦</button>
+    <p style="margin-top:18px;font-size:11px;letter-spacing:.26em;color:var(--gold);opacity:.55;animation:hintPulse 2.6s ease-in-out infinite;pointer-events:none;">आपल्या मंगल क्षणाचे निमंत्रण</p>
+  </div>
+
+  <!-- ════════ MAIN SITE ════════ -->
+  <div style="max-width:480px;margin:0 auto;background:var(--ivory);position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.5);">
+
+    <!-- HERO -->
+    <section data-screen-label="Hero" style="position:relative;padding:64px 24px 132px;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(180deg,#FFF7CC 0%,#FDF1C2 60%,#F9E9B4 100%);">
+      <!-- cream border frame -->
+      <div style="position:absolute;inset:8px;border:1.5px solid rgba(184,145,73,.5);border-radius:6px;pointer-events:none;z-index:6;"></div>
+      <div style="position:absolute;inset:13px;border:1px solid rgba(184,145,73,.22);border-radius:4px;pointer-events:none;z-index:6;"></div>
+
+      <!-- toran garland -->
+      <img src="assets/img/toran2.png" alt="" aria-hidden="true" style="position:absolute;top:6px;left:8px;right:8px;width:calc(100% - 16px);pointer-events:none;z-index:5;" />
+
+      <!-- saffron mandap arch -->
+      <div style="position:absolute;top:78px;left:30px;right:30px;bottom:30px;border-radius:46% 46% 10px 10px/30% 30% 10px 10px;background:linear-gradient(180deg,#EF9A18 0%,#E9910C 42%,#E2880A 100%);box-shadow:0 18px 44px rgba(146,84,8,.32),inset 0 0 0 1px rgba(255,243,196,.55),inset 0 0 60px rgba(146,72,6,.18);overflow:hidden;z-index:1;">
+        <div style="position:absolute;inset:7px;border:1px dashed rgba(255,244,205,.42);border-radius:44% 44% 8px 8px/29% 29% 8px 8px;pointer-events:none;"></div>
+        <!-- line-art Ganesha woven into the arch as subtle tracery -->
+        <img src="assets/img/ganesha-line-cream.png" alt="श्री गणेश" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-47%);height:90%;opacity:.20;pointer-events:none;" />
+      </div>
+
+      <!-- arch finial -->
+      <div style="position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+        <span style="width:11px;height:11px;background:linear-gradient(var(--gold-l),var(--gold-d));transform:rotate(45deg);border-radius:2px;box-shadow:0 1px 3px rgba(110,60,6,.4);"></span>
+      </div>
+
+      <!-- marigold corners -->
+      <img src="assets/img/floral-corner-l.png" alt="" aria-hidden="true" style="position:absolute;left:5px;bottom:5px;width:49%;pointer-events:none;z-index:3;" />
+      <img src="assets/img/floral-corner-r.png" alt="" aria-hidden="true" style="position:absolute;right:5px;bottom:5px;width:49%;pointer-events:none;z-index:3;" />
+
+      <!-- content -->
+      <div style="position:relative;z-index:4;padding:18px 6px 0;">
+        <p style="font-size:13px;letter-spacing:.32em;color:#FFF6E2;margin-bottom:26px;text-shadow:0 1px 4px rgba(120,60,8,.45);">॥ श्री गणेशाय नमः ॥</p>
+
+        <p style="font-family:'Tiro Devanagari Marathi',serif;font-size:15px;letter-spacing:.22em;color:#FFF1D6;margin-bottom:10px;text-shadow:0 1px 4px rgba(120,60,8,.4);">शुभमंगल</p>
+
+        <h1 style="font-family:'Rozha One',serif;line-height:1.08;margin:2px 0;">
+          <span style="display:block;font-size:clamp(46px,14.5vw,66px);color:#FFF7E8;text-shadow:0 2px 8px rgba(110,52,6,.5),0 0 1px rgba(110,52,6,.6);">अभिषेक</span>
+          <span style="display:block;font-family:'Tiro Devanagari Marathi',serif;font-style:italic;font-size:22px;color:#FFE3A6;margin:8px 0;text-shadow:0 1px 4px rgba(110,52,6,.5);">आणि</span>
+          <span style="display:block;font-size:clamp(46px,14.5vw,66px);color:#FFF7E8;text-shadow:0 2px 8px rgba(110,52,6,.5),0 0 1px rgba(110,52,6,.6);">नंदिनी</span>
+        </h1>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:11px;margin:24px 0 10px;">
+          <span style="height:1px;width:50px;background:linear-gradient(90deg,transparent,#FFE9B8);"></span>
+          <span style="color:#FFE9B8;font-size:11px;transform:rotate(45deg);display:inline-block;">◆</span>
+          <span style="height:1px;width:50px;background:linear-gradient(270deg,transparent,#FFE9B8);"></span>
+        </div>
+        <p style="font-size:15px;letter-spacing:.24em;color:#FFF1D6;text-shadow:0 1px 4px rgba(110,52,6,.45);">शुभविवाह सोहळा</p>
+      </div>
+    </section>
+
+    <!-- COUPLE PHOTO -->
+    <section data-screen-label="Couple" style="position:relative;padding:46px 26px 54px;background:linear-gradient(180deg,var(--ivory) 0%,var(--ivory-d) 100%);overflow:hidden;">
+      <div style="position:relative;z-index:2;max-width:300px;margin:0 auto;animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 26%;">
+        <div style="position:absolute;inset:-9px;border:1px solid var(--gold);border-radius:48% 48% 8px 8px/56% 56% 8px 8px;opacity:.55;pointer-events:none;"></div>
+        <div style="position:absolute;inset:-15px;border:1px solid var(--gold);border-radius:48% 48% 8px 8px/56% 56% 8px 8px;opacity:.22;pointer-events:none;"></div>
+        <div style="border-radius:46% 46% 7px 7px/54% 54% 7px 7px;overflow:hidden;border:2px solid rgba(184,145,73,.5);box-shadow:0 18px 44px rgba(22,30,54,.28);">
+          <img src="assets/img/couple.jpg" alt="अभिषेक आणि नंदिनी" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;display:block;">
+        </div>
+        <p style="font-family:'Rozha One',serif;font-size:26px;color:var(--wine);text-align:center;margin-top:22px;">अभिषेक <span style="color:var(--gold-d);">आणि</span> नंदिनी</p>
+        <p style="text-align:center;font-size:13px;letter-spacing:.14em;color:var(--ink-s);margin-top:3px;">जोडीने सुरू होणारा नवा प्रवास</p>
+      </div>
+    </section>
+
+    <!-- SCRATCH CARD -->
+    <section data-screen-label="Scratch" style="position:relative;padding:58px 26px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#33457A,var(--indigo-d) 82%);overflow:hidden;">
+      <div style="position:absolute;top:18px;left:18px;width:34px;height:34px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);opacity:.55;"></div>
+      <div style="position:absolute;top:18px;right:18px;width:34px;height:34px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);opacity:.55;"></div>
+      <div style="position:absolute;bottom:18px;left:18px;width:34px;height:34px;border-bottom:1px solid var(--gold);border-left:1px solid var(--gold);opacity:.55;"></div>
+      <div style="position:absolute;bottom:18px;right:18px;width:34px;height:34px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold);opacity:.55;"></div>
+      <div style="position:relative;z-index:2;animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 26%;">
+        <p style="font-size:12px;letter-spacing:.32em;color:var(--gold-l);margin-bottom:8px;">शुभमुहूर्त</p>
+        <h2 style="font-family:'Rozha One',serif;font-size:30px;color:var(--paper);margin-bottom:28px;">तारीख खरवडून पाहा</h2>
+        <div ref="{{ scratchWrapRef }}" style="display:inline-block;position:relative;width:300px;max-width:84vw;height:172px;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 1px rgba(227,199,126,.4);touch-action:none;">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--wine),#54172a 55%,#3a0f1c);padding:18px;">
+            <p style="font-family:'Rozha One',serif;font-size:30px;color:var(--gold-l);line-height:1.25;text-align:center;">शनिवार, ४ जुलै २०२६</p>
+            <p style="font-size:17px;letter-spacing:.16em;color:var(--paper);margin-top:10px;text-align:center;">दुपारी १२:३९ वाजता</p>
+          </div>
+          <canvas ref="{{ scratchCanvasRef }}" style="position:absolute;inset:0;border-radius:14px;cursor:crosshair;z-index:2;"></canvas>
+        </div>
+        <p ref="{{ scratchMsgRef }}" style="margin-top:16px;font-size:13px;letter-spacing:.12em;color:var(--gold-l);opacity:0;transition:opacity .6s ease;">✦ तारीख उघडली — मंगलमय शुभेच्छा ✦</p>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section data-screen-label="Countdown" style="position:relative;padding:50px 26px;text-align:center;background:linear-gradient(180deg,var(--ivory),var(--ivory-d));overflow:hidden;">
+      <div style="position:relative;z-index:2;animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 28%;">
+        <h2 style="font-family:'Rozha One',serif;font-size:27px;color:var(--wine);margin-bottom:28px;">लग्नघटिका समीप आली...</h2>
+        <div style="display:flex;justify-content:center;align-items:stretch;gap:9px;flex-wrap:nowrap;">
+          <div style="flex:1;max-width:80px;background:var(--paper);border:1px solid rgba(184,145,73,.4);border-radius:12px;padding:14px 4px 10px;box-shadow:0 6px 18px rgba(22,30,54,.08);">
+            <span ref="{{ daysRef }}" style="display:block;font-family:'Rozha One',serif;font-size:clamp(30px,9.5vw,40px);color:var(--indigo);line-height:1;">००</span>
+            <span style="font-size:11px;letter-spacing:.08em;color:var(--gold-d);margin-top:7px;display:block;">दिवस</span>
+          </div>
+          <div style="flex:1;max-width:80px;background:var(--paper);border:1px solid rgba(184,145,73,.4);border-radius:12px;padding:14px 4px 10px;box-shadow:0 6px 18px rgba(22,30,54,.08);">
+            <span ref="{{ hoursRef }}" style="display:block;font-family:'Rozha One',serif;font-size:clamp(30px,9.5vw,40px);color:var(--indigo);line-height:1;">००</span>
+            <span style="font-size:11px;letter-spacing:.08em;color:var(--gold-d);margin-top:7px;display:block;">तास</span>
+          </div>
+          <div style="flex:1;max-width:80px;background:var(--paper);border:1px solid rgba(184,145,73,.4);border-radius:12px;padding:14px 4px 10px;box-shadow:0 6px 18px rgba(22,30,54,.08);">
+            <span ref="{{ minsRef }}" style="display:block;font-family:'Rozha One',serif;font-size:clamp(30px,9.5vw,40px);color:var(--indigo);line-height:1;">००</span>
+            <span style="font-size:11px;letter-spacing:.08em;color:var(--gold-d);margin-top:7px;display:block;">मिनिटे</span>
+          </div>
+          <div style="flex:1;max-width:80px;background:var(--wine);border:1px solid var(--gold-d);border-radius:12px;padding:14px 4px 10px;box-shadow:0 6px 18px rgba(110,30,46,.22);">
+            <span ref="{{ secsRef }}" style="display:block;font-family:'Rozha One',serif;font-size:clamp(30px,9.5vw,40px);color:var(--gold-l);line-height:1;">००</span>
+            <span style="font-size:11px;letter-spacing:.08em;color:var(--paper);margin-top:7px;display:block;opacity:.85;">सेकंद</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section data-screen-label="Events" style="position:relative;padding:52px 26px 44px;background:var(--ivory);overflow:hidden;">
+      <div style="text-align:center;margin-bottom:32px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:11px;">
+          <span style="height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold));"></span>
+          <p style="font-family:'Rozha One',serif;font-size:24px;color:var(--wine);">मंगल सोहळे</p>
+          <span style="height:1px;width:42px;background:linear-gradient(270deg,transparent,var(--gold));"></span>
+        </div>
+      </div>
+
+      <!-- Haldi & Sakharpuda -->
+      <div style="position:relative;background:linear-gradient(150deg,#fdf4e6,#f8ebd4);border:1px solid rgba(224,138,43,.42);border-radius:16px;padding:28px 22px 104px;text-align:center;overflow:hidden;margin-bottom:22px;box-shadow:0 10px 28px rgba(110,30,46,.07);animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 24%;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--marigold),transparent);z-index:3;"></div>
+        <img src="assets/img/haldi-scene.png" alt="" aria-hidden="true" style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:86%;opacity:.8;mix-blend-mode:multiply;pointer-events:none;z-index:1;" />
+        <div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,rgba(253,244,230,0) 52%,rgba(253,244,230,.22) 100%);pointer-events:none;z-index:1;"></div>
+        <div style="position:relative;z-index:2;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:10px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--marigold);opacity:.7;"></span>
+            <p style="font-size:11px;letter-spacing:.28em;color:#b56e1c;">पहिला सोहळा</p>
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--marigold);opacity:.7;"></span>
+          </div>
+          <h3 style="font-family:'Rozha One',serif;font-size:28px;color:#a8631a;margin-bottom:12px;">हळद व साखरपुडा</h3>
+          <div style="display:inline-block;background:#FFFCF4;border:1px solid rgba(224,138,43,.55);border-radius:30px;padding:8px 20px;box-shadow:0 3px 12px rgba(122,30,46,.12);">
+            <span style="font-family:'Rozha One',serif;font-size:18px;color:var(--wine);">शुक्रवार, ३ जुलै २०२६</span>
+          </div>
+          <p style="font-size:13px;color:#1A1206;font-weight:600;margin-top:11px;">सायंकाळी ७:०० वाजता · विवाहस्थळी</p>
+        </div>
+      </div>
+
+      <!-- Wedding -->
+      <div style="position:relative;background:linear-gradient(150deg,var(--indigo-soft) 0%,var(--indigo) 55%,var(--indigo-d) 100%);border:1px solid var(--gold);border-radius:16px;padding:32px 22px 80px;text-align:center;overflow:hidden;box-shadow:0 18px 44px rgba(22,30,54,.4);animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 24%;">
+        <div style="position:absolute;inset:7px;border:1px solid rgba(227,199,126,.34);border-radius:11px;pointer-events:none;z-index:3;"></div>
+        <div style="position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 6deg,rgba(227,199,126,.07) 6deg 7deg);pointer-events:none;"></div>
+        <img src="assets/img/procession.png" alt="" aria-hidden="true" style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:97%;opacity:.34;pointer-events:none;z-index:1;" />
+        <div style="position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,rgba(20,27,50,0) 38%,rgba(16,22,40,.42) 100%);pointer-events:none;z-index:1;"></div>
+        <div style="position:relative;z-index:2;">
+          <div style="width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,var(--paper),var(--ivory-d));box-shadow:0 0 0 1px var(--gold),0 0 0 4px rgba(251,247,239,.9),0 5px 14px rgba(0,0,0,.3);">
+            <img src="assets/img/ganesha-crop.png" alt="श्री गणेश" style="width:50px;height:50px;object-fit:contain;">
+          </div>
+          <p style="font-size:11px;letter-spacing:.32em;color:var(--gold-l);margin-bottom:8px;">मुख्य सोहळा</p>
+          <h3 style="font-family:'Rozha One',serif;font-size:34px;color:var(--paper);margin-bottom:4px;">विवाह सोहळा</h3>
+          <p style="font-size:13px;letter-spacing:.14em;color:var(--gold-l);opacity:.85;margin-bottom:16px;">लग्नगाठ बांधण्याचा मंगल क्षण</p>
+          <div style="display:inline-block;background:var(--paper);border-radius:12px;padding:14px 26px;box-shadow:0 6px 18px rgba(0,0,0,.25);">
+            <p style="font-family:'Rozha One',serif;font-size:23px;color:var(--wine);">शनिवार, ४ जुलै २०२६</p>
+            <div style="width:50px;height:1px;background:var(--gold);margin:8px auto;opacity:.6;"></div>
+            <p style="font-size:14px;letter-spacing:.1em;color:var(--indigo);">दुपारी १२:३९ वाजता — शुभमुहूर्त</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE -->
+    <section data-screen-label="Venue" style="position:relative;padding:48px 26px 54px;background:linear-gradient(180deg,var(--ivory),var(--ivory-d));overflow:hidden;">
+      <div style="text-align:center;margin-bottom:30px;animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 28%;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;">
+          <span style="height:1px;width:48px;background:linear-gradient(90deg,transparent,var(--gold));"></span>
+          <span style="color:var(--gold);font-size:11px;transform:rotate(45deg);display:inline-block;">◆</span>
+          <span style="height:1px;width:48px;background:linear-gradient(270deg,transparent,var(--gold));"></span>
+        </div>
+        <h2 style="font-family:'Rozha One',serif;font-size:40px;color:var(--wine);line-height:1.04;letter-spacing:.01em;">स्थळ</h2>
+        <p style="font-family:'Tiro Devanagari Marathi',serif;font-size:15px;letter-spacing:.3em;color:var(--gold-d);margin-top:9px;padding-left:.3em;">विवाह स्थळ</p>
+      </div>
+      <a href="{{ mapsUrl }}" target="_blank" rel="noopener noreferrer" style="display:block;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--gold);box-shadow:0 16px 44px rgba(22,30,54,.22);text-decoration:none;background:var(--indigo-d);animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 24%;">
+        <div style="position:relative;width:100%;aspect-ratio:16/10;">
+          <iframe src="{{ mapEmbed }}" style="width:100%;height:100%;border:0;display:block;filter:saturate(.9) contrast(1.02);pointer-events:none;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="विवाह स्थळ नकाशा"></iframe>
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,21,40,.94) 0%,rgba(15,21,40,.16) 46%,transparent 70%);pointer-events:none;"></div>
+        </div>
+        <div style="padding:20px;text-align:center;background:linear-gradient(180deg,var(--indigo-d),#0a0f1f);">
+          <p style="font-family:'Rozha One',serif;font-size:23px;line-height:1.3;color:var(--paper);">माऊलीराजे लॉन्स &amp; मंगल कार्यालय</p>
+          <p style="font-family:'Tiro Devanagari Marathi',serif;font-size:14px;letter-spacing:.05em;color:var(--paper);opacity:.92;margin-top:7px;">पुणे-सोलापूर रोड, देवडी</p>
+          <p style="font-size:12px;letter-spacing:.16em;color:var(--gold-l);opacity:.85;margin-top:3px;">ता. मोहोळ, जि. सोलापूर</p>
+          <span style="display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:9px 22px;border:1px solid var(--gold);border-radius:30px;color:var(--gold-l);font-size:13px;letter-spacing:.1em;background:rgba(227,199,126,.08);">
+            <span style="font-size:13px;">◈</span> Google नकाशावर पाहा
+          </span>
+        </div>
+      </a>
+    </section>
+
+    <!-- CLOSING -->
+    <section data-screen-label="Closing" style="position:relative;padding:56px 26px 62px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#33457A,var(--indigo-d) 88%);overflow:hidden;">
+      <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 6deg,rgba(227,199,126,.05) 6deg 7deg);pointer-events:none;"></div>
+      <div style="position:relative;z-index:2;animation:revUp .9s both;animation-timeline:view();animation-range:entry 0% cover 30%;">
+        <div style="width:80px;height:80px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,var(--paper),var(--ivory-d));box-shadow:0 0 0 1px var(--gold),0 0 0 4px rgba(251,247,239,.9),0 6px 18px rgba(0,0,0,.35);">
+          <img src="assets/img/ganesha-crop.png" alt="श्री गणेश" style="width:60px;height:60px;object-fit:contain;">
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:16px;">
+          <span style="height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold));"></span>
+          <span style="color:var(--gold-l);font-size:11px;transform:rotate(45deg);display:inline-block;">◆</span>
+          <span style="height:1px;width:42px;background:linear-gradient(270deg,transparent,var(--gold));"></span>
+        </div>
+        <p style="font-size:12px;letter-spacing:.32em;color:var(--gold-l);margin-bottom:12px;">निमंत्रक</p>
+        <p style="font-family:'Rozha One',serif;font-size:27px;color:var(--paper);line-height:1.3;">समस्त कोरे–विरपे परिवार</p>
+        <p style="font-family:'Tiro Devanagari Marathi',serif;font-style:italic;font-size:16px;color:var(--gold-l);margin-top:10px;">यांच्या शुभेच्छासह..!</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;">
+          <span style="height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--gold));"></span>
+          <span style="color:var(--gold);font-size:9px;transform:rotate(45deg);display:inline-block;">◆</span>
+          <span style="height:1px;width:34px;background:linear-gradient(270deg,transparent,var(--gold));"></span>
+        </div>
+        <p style="font-family:'Tiro Devanagari Marathi',serif;font-size:16px;letter-spacing:.14em;color:var(--paper);opacity:.92;margin-top:14px;">सनई-चौघड्याचे सूर लवकरच...</p>
+        <p style="font-family:'Rozha One',serif;font-size:38px;color:var(--gold-l);margin-top:18px;">धन्यवाद</p>
+        <p style="font-size:12px;letter-spacing:.18em;color:var(--paper);opacity:.55;margin-top:14px;">अभिषेक आणि नंदिनी · ४ जुलै २०२६</p>
+      </div>
+    </section>
+
+  </div>
+
+  <canvas ref="{{ petalCanvasRef }}" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8000"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:460,&quot;height&quot;:900},&quot;opening&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;doors&quot;,&quot;envelope&quot;],&quot;default&quot;:&quot;doors&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;petalStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;mixed&quot;,&quot;marigold&quot;,&quot;rose&quot;],&quot;default&quot;:&quot;mixed&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { phase: 'closed' };
+    this.rootRef = React.createRef();
+    this.daysRef = React.createRef();
+    this.hoursRef = React.createRef();
+    this.minsRef = React.createRef();
+    this.secsRef = React.createRef();
+    this.scratchWrapRef = React.createRef();
+    this.scratchCanvasRef = React.createRef();
+    this.scratchMsgRef = React.createRef();
+    this.petalCanvasRef = React.createRef();
+    this._revealed = false;
+    this.sparkles = [];
+    for(let i=0;i<18;i++){
+      this.sparkles.push({
+        left: (Math.random()*100).toFixed(1)+'%',
+        size: (1.5+Math.random()*2.5).toFixed(1)+'px',
+        dur: (4+Math.random()*7).toFixed(1)+'s',
+        delay: (Math.random()*6).toFixed(1)+'s'
+      });
+    }
+  }
+
+  beads = [{h:'10px'},{h:'18px'},{h:'26px'},{h:'32px'},{h:'30px'},{h:'24px'},{h:'30px'},{h:'32px'},{h:'26px'},{h:'18px'},{h:'10px'}];
+
+  componentDidMount(){
+    this.target = new Date('2026-07-04T12:39:00+05:30').getTime();
+    this.tick();
+    this._cd = setInterval(()=>this.tick(), 1000);
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>this.setupScratch()));
+    this.setupPetals();
+  }
+  componentWillUnmount(){
+    clearInterval(this._cd);
+    if(this._raf) cancelAnimationFrame(this._raf);
+    document.body.style.overflow = '';
+  }
+
+  toDev(n){ const d='०१२३४५६७८९'; return String(n).padStart(2,'0').replace(/[0-9]/g,x=>d[+x]); }
+
+  tick(){
+    const diff = this.target - Date.now();
+    const set = (ref,v)=>{ if(ref.current) ref.current.textContent = this.toDev(v); };
+    if(diff <= 0){ set(this.daysRef,0); set(this.hoursRef,0); set(this.minsRef,0); set(this.secsRef,0); return; }
+    set(this.daysRef, Math.floor(diff/86400000));
+    set(this.hoursRef, Math.floor(diff%86400000/3600000));
+    set(this.minsRef, Math.floor(diff%3600000/60000));
+    set(this.secsRef, Math.floor(diff%60000/1000));
+  }
+
+  openInvite = () => {
+    if(this.state.phase !== 'closed') return;
+    this.setState({ phase:'opening' });
+    setTimeout(()=>{ this.setState({ phase:'revealed' }); document.body.style.overflow=''; }, 1500);
+    setTimeout(()=>{ this.setState({ phase:'done' }); }, 2500);
+  };
+
+  setupScratch(){
+    const wrap = this.scratchWrapRef.current, canvas = this.scratchCanvasRef.current;
+    if(!wrap || !canvas) return;
+    const W = wrap.offsetWidth || 300, H = wrap.offsetHeight || 172;
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#caa23a'); g.addColorStop(.35,'#e3c77e'); g.addColorStop(.65,'#d4af4a'); g.addColorStop(1,'#b8902e');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = 'rgba(42,36,56,.16)';
+    ctx.font = '600 13px "Tiro Devanagari Marathi", serif'; ctx.textAlign='center';
+    for(let y=22;y<H;y+=30){ for(let x=0;x<W+60;x+=110){ ctx.fillText('खरवडा', x, y); } }
+    ctx.fillStyle = 'rgba(42,36,56,.7)'; ctx.font='700 16px "Tiro Devanagari Marathi", serif';
+    ctx.fillText('येथे खरवडा', W/2, H/2+6);
+
+    let drawing=false;
+    const pos = (e)=>{ const r=canvas.getBoundingClientRect(); const s=e.touches?e.touches[0]:e; return { x:(s.clientX-r.left)*(W/r.width), y:(s.clientY-r.top)*(H/r.height) }; };
+    const scratch = (e)=>{
+      if(!drawing) return; e.preventDefault();
+      const {x,y}=pos(e);
+      ctx.globalCompositeOperation='destination-out';
+      ctx.beginPath(); ctx.arc(x,y,24,0,Math.PI*2); ctx.fill();
+      if(!this._revealed){
+        const data = ctx.getImageData(0,0,W,H).data; let cleared=0;
+        for(let i=3;i<data.length;i+=4){ if(data[i]===0) cleared++; }
+        if(cleared/(W*H) > 0.5){ this.revealDate(canvas); }
+      }
+    };
+    canvas.addEventListener('mousedown',(e)=>{drawing=true;scratch(e);});
+    canvas.addEventListener('mousemove',scratch);
+    window.addEventListener('mouseup',()=>drawing=false);
+    canvas.addEventListener('touchstart',(e)=>{drawing=true;scratch(e);},{passive:false});
+    canvas.addEventListener('touchmove',scratch,{passive:false});
+    canvas.addEventListener('touchend',()=>drawing=false);
+  }
+
+  revealDate(canvas){
+    if(this._revealed) return; this._revealed = true;
+    canvas.style.transition='opacity .6s ease'; canvas.style.opacity='0';
+    setTimeout(()=>{ canvas.style.display='none'; }, 650);
+    if(this.scratchMsgRef.current) this.scratchMsgRef.current.style.opacity='1';
+    this.triggerPetals();
+  }
+
+  setupPetals(){
+    const c = this.petalCanvasRef.current; if(!c) return;
+    const resize = ()=>{ c.width = window.innerWidth; c.height = window.innerHeight; };
+    resize(); window.addEventListener('resize', resize);
+    this._petalCtx = c.getContext('2d');
+  }
+
+  triggerPetals(){
+    const c = this.petalCanvasRef.current; if(!c) return;
+    const ctx = this._petalCtx || c.getContext('2d');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const style = this.props.petalStyle || 'mixed';
+    const palettes = {
+      mixed:['#E08A2B','#D2616A','#E3C77E','#C16E7A','#D97A1E','#EBB04A','#B89149'],
+      marigold:['#E08A2B','#D97A1E','#F2A640','#EBB04A','#C9772E'],
+      rose:['#D2616A','#C16E7A','#E69AA2','#B83C4C','#EAB0B6']
+    };
+    const cols = palettes[style] || palettes.mixed;
+    const N = 64; const parts = [];
+    for(let i=0;i<N;i++){
+      const sparkle = Math.random()<0.18;
+      parts.push({
+        x: Math.random()*c.width,
+        y: -20 - Math.random()*c.height*0.5,
+        vx: (Math.random()-0.5)*1.1,
+        vy: 1.6 + Math.random()*2.6,
+        rot: Math.random()*Math.PI*2,
+        vr: (Math.random()-0.5)*0.22,
+        size: sparkle ? (2+Math.random()*2.5) : (7+Math.random()*8),
+        color: sparkle ? '#F4D77A' : cols[(Math.random()*cols.length)|0],
+        sway: Math.random()*Math.PI*2,
+        sparkle
+      });
+    }
+    const start = performance.now(); const DURATION = 4600;
+    const draw = (now)=>{
+      const t = now - start;
+      ctx.clearRect(0,0,c.width,c.height);
+      let alive = false;
+      const fade = t > DURATION-900 ? Math.max(0,(DURATION-t)/900) : 1;
+      for(const p of parts){
+        p.x += p.vx + Math.sin(p.sway)*0.8; p.y += p.vy; p.sway += 0.03; p.rot += p.vr;
+        if(p.y < c.height+30) alive = true;
+        ctx.save(); ctx.globalAlpha = fade; ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        if(p.sparkle){
+          ctx.fillStyle = p.color; ctx.shadowBlur = 8; ctx.shadowColor = '#FFE9A8';
+          ctx.beginPath(); ctx.arc(0,0,p.size,0,Math.PI*2); ctx.fill();
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.ellipse(0,0,p.size*0.6,p.size,0,0,Math.PI*2); ctx.fill();
+          ctx.globalAlpha = fade*0.5; ctx.fillStyle='rgba(255,255,255,.35)';
+          ctx.beginPath(); ctx.ellipse(-p.size*0.15,-p.size*0.2,p.size*0.22,p.size*0.5,0,0,Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+      }
+      if(t < DURATION && alive){ this._raf = requestAnimationFrame(draw); }
+      else { ctx.clearRect(0,0,c.width,c.height); }
+    };
+    this._raf = requestAnimationFrame(draw);
+  }
+
+  renderVals(){
+    const phase = this.state.phase;
+    const opening = this.props.opening || 'doors';
+    const open = phase !== 'closed';
+    const venue = 'Kurul, Tal. Mohol, Solapur, Maharashtra 413213';
+    return {
+      sparkles: this.sparkles,
+      beads: this.beads,
+      rootRef: this.rootRef,
+      daysRef: this.daysRef, hoursRef: this.hoursRef, minsRef: this.minsRef, secsRef: this.secsRef,
+      scratchWrapRef: this.scratchWrapRef, scratchCanvasRef: this.scratchCanvasRef,
+      scratchMsgRef: this.scratchMsgRef, petalCanvasRef: this.petalCanvasRef,
+      openInvite: this.openInvite,
+      showDoors: opening === 'doors',
+      showEnv: opening === 'envelope',
+      ovDisplay: phase === 'done' ? 'none' : 'flex',
+      ovOpacity: (phase === 'revealed' || phase === 'done') ? 0 : 1,
+      ovPe: (phase === 'revealed' || phase === 'done') ? 'none' : 'auto',
+      doorL: open ? 'perspective(1500px) rotateY(-122deg)' : 'perspective(1500px) rotateY(0deg)',
+      doorR: open ? 'perspective(1500px) rotateY(122deg)' : 'perspective(1500px) rotateY(0deg)',
+      sealScale: open ? 'scale(1.6)' : 'scale(1)',
+      sealOpacity: open ? 0 : 1,
+      envFlap: open ? 'rotateX(-178deg)' : 'rotateX(0deg)',
+      envCardBottom: open ? '56%' : '8%',
+      envCardOpacity: open ? 1 : 0,
+      btnOpacity: phase === 'closed' ? 1 : 0,
+      btnPe: phase === 'closed' ? 'auto' : 'none',
+      mapsUrl: 'https://maps.app.goo.gl/LRAm9igSVYfkBCNq6',
+      mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent(venue) + '&z=13&output=embed'
+    };
+  }
+}
+</script>
+</body>
+</html>
